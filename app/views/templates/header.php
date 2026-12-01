@@ -12,11 +12,17 @@
 $url = isset($_GET['url']) ? $_GET['url'] : '';
 $segmen = explode('/', $url);
 $controllerAktif = $segmen[0];
-$isHome = ($controllerAktif === '' || $controllerAktif === 'home');
-$isMahasiswa = ($controllerAktif === 'mahasiswa');
-$isMatakuliah = ($controllerAktif === 'matakuliah');
-$isPengembalian = ($controllerAktif === 'pengembalian');
-$isAbout = ($controllerAktif === 'about');
+
+$menu = [
+    ['nama' => 'Home', 'url' => '', 'aktif' => ($controllerAktif === '' || $controllerAktif === 'home')],
+    ['nama' => 'Beranda', 'url' => '/beranda', 'aktif' => ($controllerAktif === 'beranda')],
+    ['nama' => 'Mahasiswa', 'url' => '/mahasiswa', 'aktif' => ($controllerAktif === 'mahasiswa')],
+    ['nama' => 'Akademik', 'url' => '/akademik', 'aktif' => ($controllerAktif === 'akademik')],
+    ['nama' => 'Mata Kuliah', 'url' => '/matakuliah/tampil', 'aktif' => ($controllerAktif === 'matakuliah')],
+    ['nama' => 'Pengembalian Buku', 'url' => '/pengembalian/tampil', 'aktif' => ($controllerAktif === 'pengembalian')],
+    ['nama' => 'Filter Jurusan', 'url' => '/jurusan', 'aktif' => ($controllerAktif === 'jurusan')],
+    ['nama' => 'About', 'url' => '/about', 'aktif' => ($controllerAktif === 'about')],
+];
 ?>
 
 <nav class="navbar navbar-expand-lg navbar-light bg-kuning">
@@ -30,11 +36,9 @@ $isAbout = ($controllerAktif === 'about');
 
         <div class="navbar-collapse" id="navbarNav">
             <div class="navbar-nav">
-                <a class="nav-link<?php echo $isHome ? ' active' : ''; ?>" href="<?php echo BASEURL; ?>">Home<?php echo $isHome ? ' <span class="sr-only">(current)</span>' : ''; ?></a>
-                <a class="nav-link<?php echo $isMahasiswa ? ' active' : ''; ?>" href="<?php echo BASEURL; ?>/mahasiswa">Mahasiswa<?php echo $isMahasiswa ? ' <span class="sr-only">(current)</span>' : ''; ?></a>
-                <a class="nav-link<?php echo $isMatakuliah ? ' active' : ''; ?>" href="<?php echo BASEURL; ?>/matakuliah/tampil">Mata Kuliah<?php echo $isMatakuliah ? ' <span class="sr-only">(current)</span>' : ''; ?></a>
-                <a class="nav-link<?php echo $isPengembalian ? ' active' : ''; ?>" href="<?php echo BASEURL; ?>/pengembalian/tampil">Pengembalian Buku<?php echo $isPengembalian ? ' <span class="sr-only">(current)</span>' : ''; ?></a>
-                <a class="nav-link<?php echo $isAbout ? ' active' : ''; ?>" href="<?php echo BASEURL; ?>/about">About<?php echo $isAbout ? ' <span class="sr-only">(current)</span>' : ''; ?></a>
+                <?php foreach ($menu as $m) : ?>
+                    <a class="nav-link<?php echo $m['aktif'] ? ' active' : ''; ?>" href="<?php echo BASEURL . $m['url']; ?>"><?php echo e($m['nama']); ?><?php echo $m['aktif'] ? ' <span class="sr-only">(current)</span>' : ''; ?></a>
+                <?php endforeach; ?>
             </div>
         </div>
     </div>
