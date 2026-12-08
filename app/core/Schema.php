@@ -85,7 +85,10 @@ class Schema {
     }
 
     public static function simpan($data) {
-        file_put_contents(DATA_FILE, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
+        $isi = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+        if ($isi === false || file_put_contents(DATA_FILE, $isi, LOCK_EX) === false) {
+            throw new Exception('Gagal menulis ke ' . DATA_FILE . '. Periksa atribut Read-only pada file dan izin tulis pada folder app/database.');
+        }
     }
 
     public static function create($tabel, $callback) {
