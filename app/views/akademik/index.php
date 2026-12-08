@@ -35,8 +35,7 @@
                 </tr>
             <?php endif; ?>
 
-            <?php foreach ($data['mhs'] as $i => $mhs) : ?>
-                <?php $jurusan = $mhs->jurusan(); ?>
+            <?php foreach ($data['mhs'] as $i => $mhs) : $jurusan = $mhs->jurusan(); ?>
                 <tr>
                     <td><?php echo $data['offset'] + $i + 1; ?></td>
                     <td><?php echo e($mhs->nim); ?></td>
@@ -44,8 +43,14 @@
                     <td><?php echo e($jurusan ? $jurusan->nama_jurusan : '-'); ?></td>
                     <td><?php echo e($mhs->angkatan); ?></td>
                     <td><?php echo e($mhs->semester); ?></td>
-                    <td>
+                    <td class="aksi">
                         <a href="<?php echo BASEURL; ?>/akademik/show/<?php echo e($mhs->id); ?>" class="badge badge-primary badge-pill">Detail</a>
+                        <a href="<?php echo BASEURL; ?>/akademik/edit/<?php echo e($mhs->id); ?>" class="badge badge-success badge-pill ml-1">Edit</a>
+                        <form method="POST" action="<?php echo BASEURL; ?>/akademik/destroy/<?php echo e($mhs->id); ?>" class="d-inline" onsubmit="return confirm('Hapus data mahasiswa ini?');">
+                            <input type="hidden" name="csrf" value="<?php echo e($data['csrf']); ?>">
+                            <input type="hidden" name="kembali" value="<?php echo e($data['urlSekarang']); ?>">
+                            <button type="submit" class="badge badge-danger badge-pill btn-reset ml-1">Hapus</button>
+                        </form>
                     </td>
                 </tr>
             <?php endforeach; ?>

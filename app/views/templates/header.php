@@ -18,6 +18,7 @@ $menu = [
     ['nama' => 'Beranda', 'url' => '/beranda', 'aktif' => ($controllerAktif === 'beranda')],
     ['nama' => 'Mahasiswa', 'url' => '/mahasiswa', 'aktif' => ($controllerAktif === 'mahasiswa')],
     ['nama' => 'Akademik', 'url' => '/akademik', 'aktif' => ($controllerAktif === 'akademik')],
+    ['nama' => 'Daftar Buku', 'url' => '/buku', 'aktif' => ($controllerAktif === 'buku')],
     ['nama' => 'Mata Kuliah', 'url' => '/matakuliah/tampil', 'aktif' => ($controllerAktif === 'matakuliah')],
     ['nama' => 'Pengembalian Buku', 'url' => '/pengembalian/tampil', 'aktif' => ($controllerAktif === 'pengembalian')],
     ['nama' => 'Filter Jurusan', 'url' => '/jurusan', 'aktif' => ($controllerAktif === 'jurusan')],

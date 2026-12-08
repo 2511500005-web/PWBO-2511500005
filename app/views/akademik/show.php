@@ -31,6 +31,12 @@
     </tbody>
 </table>
 
-<p class="mt-4">
+<div class="mt-4">
     <a href="<?php echo BASEURL; ?>/akademik" class="btn btn-secondary">Kembali</a>
-</p>
+    <a href="<?php echo BASEURL; ?>/akademik/edit/<?php echo e($mhs->id); ?>" class="btn btn-success">Edit</a>
+    <form method="POST" action="<?php echo BASEURL; ?>/akademik/destroy/<?php echo e($mhs->id); ?>" class="d-inline" onsubmit="return confirm('Hapus data mahasiswa ini?');">
+        <input type="hidden" name="csrf" value="<?php echo e($data['csrf']); ?>">
+        <input type="hidden" name="kembali" value="">
+        <button type="submit" class="btn btn-danger">Hapus</button>
+    </form>
+</div>
