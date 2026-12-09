@@ -3,6 +3,8 @@
 class Beranda extends Controller {
     public function index() {
         require_once __DIR__ . '/../models/Buku_model.php';
+        require_once __DIR__ . '/../models/Penerbit_model.php';
+        require_once __DIR__ . '/../models/Pengarang_model.php';
         require_once __DIR__ . '/../models/MahasiswaAkademik_model.php';
         require_once __DIR__ . '/../models/Jurusan_model.php';
 
