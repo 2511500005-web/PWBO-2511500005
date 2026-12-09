@@ -14,3 +14,21 @@ require_once __DIR__ . '/core/Seeder.php';
 function e($text) {
     return htmlspecialchars((string) $text, ENT_QUOTES, 'UTF-8');
 }
+
+function pastikanDataBawaan() {
+    $data = Schema::ambil();
+    if (!empty($data['buku']) && !empty($data['mahasiswa_akademik'])) {
+        return;
+    }
+
+    ob_start();
+    try {
+        Migrator::migrate();
+        require_once __DIR__ . '/database/seeders/DatabaseSeeder.php';
+        (new DatabaseSeeder())->run();
+    } catch (Throwable $e) {
+    }
+    ob_end_clean();
+}
+
+pastikanDataBawaan();
